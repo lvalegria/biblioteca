@@ -49,15 +49,28 @@ def listar_libros():
         estado = "Disponible" if libro["disponible"] else "Prestado"
         print(f"{libro['ID']} - {libro['ISBN']} - {libro['titulo']} ({libro['autor']}) - {estado}")
 
-def buscar_libro(dato_busqueda):
+def verificar_libro(ID):
     #Franquinstein 
     for libro in libros:
-        if libro["ID"] == dato_busqueda or libro["ISBN"] == dato_busqueda or libro["titulo"] == dato_busqueda or libro["autor"] == dato_busqueda:
+        if libro["ID"] == ID:
             return libro
     return None
 
+def buscar_libro(dato_busqueda):
+    #DECLARAMOS UN ALISTA NUEVA
+    librosVarios=[]
+    for libro in libros:
+        
+        if libro["ID"] == dato_busqueda or libro["ISBN"] == dato_busqueda or libro["titulo"] == dato_busqueda or libro["autor"] == dato_busqueda: 
+            #CREAMOS UNA LISTA DE COMPRESION
+            linea = " ".join([f"{llave}:{valor}" for llave, valor in libro.items()])
+            #GUARDAMOS LOS REGISTROS EN LA LISTA NUEVA
+            librosVarios.append(linea)
+
+    return librosVarios
+
 def ingresar_libro(id_libro, id_isbn, id_titulo, id_autor):
-    buscarLibro = buscar_libro(id_libro)
+    buscarLibro = verificar_libro(id_libro)
     if buscarLibro["ID"] == id_libro:
         return f"El libro ya existe '{buscarLibro}'"        
     else:

@@ -1,7 +1,7 @@
 # main.py
 # Programa principal de la Biblioteca
 
-from libros import listar_libros, ingresar_libro, buscar_libro
+from libros import listar_libros, ingresar_libro, buscar_libro, verificar_libro
 from clientes import listar_clientes
 from prestamos import prestar_libro, devolver_libro, listar_prestamos 
 
@@ -51,10 +51,11 @@ def menu():
 
         elif opcion == "7":
             print("Ingresar Cliente")
-        
+
+        #FUNCIONAL BUSCAR LIBRO
         elif opcion == "8":
             print("Ingresar dato de busqueda")
-            dato_busqueda = input("Ingrese el ID: ")
+            dato_busqueda = input("Ingrese el dato de consulta: ")
             #Franquisntein
             print(buscar_libro(dato_busqueda))
         
